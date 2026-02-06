@@ -6,10 +6,28 @@ import { Button } from '@/shared/ui/Button'
 import { Container } from '@/shared/ui/Container'
 import { m, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 export default function Hero() {
 	const { scrollYProgress } = useScroll()
 	const y = useTransform(scrollYProgress, [0, 0.4], [0, -120])
+	const [typed, setTyped] = useState('')
+
+	useEffect(() => {
+		let index = 0
+		const text = profile.tagline
+		const interval = window.setInterval(() => {
+			index += 1
+			setTyped(text.slice(0, index))
+			if (index >= text.length) {
+				window.clearInterval(interval)
+			}
+		}, 40)
+
+		return () => {
+			window.clearInterval(interval)
+		}
+	}, [])
 
 	return (
 		<section id='top' className='relative overflow-hidden pb-24 pt-16'>
@@ -25,7 +43,10 @@ export default function Hero() {
 						>
 							{profile.name}
 							<span className='block bg-linear-to-r from-brand-400 via-brand-500 to-sky-400 bg-clip-text text-transparent'>
-								{profile.tagline}
+								{typed}
+								<span className='typing-caret' aria-hidden>
+									|
+								</span>
 							</span>
 						</m.h1>
 						<p className='max-w-xl text-base leading-7 text-muted'>

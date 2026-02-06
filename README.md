@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Danila Vaganov
 
-## Getting Started
+Персональный сайт‑портфолио на Next.js с анимациями, темной/светлой темой и выделенными секциями: Hero, About, Skills, Projects, Experience, Contact.
 
-First, run the development server:
+## Возможности
+
+- Секции портфолио с плавной навигацией и прогресс‑баром скролла
+- Темная/светлая тема (zustand + persist)
+- Анимации на Framer Motion
+- Данные вынесены в `entities` и конфиг
+- Контактная форма с серверным экшеном
+
+## Стек
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- React Query
+- Zustand
+
+## Структура
+
+- `src/app` — маршруты, layout, глобальные стили
+- `src/widgets` — секции страницы
+- `src/features` — функциональные блоки (форма, переключатель темы и т.д.)
+- `src/entities` — данные и типы
+- `src/shared` — UI, providers, store, utils, config
+
+## Быстрый старт
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открой `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Как редактировать контент
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Основной конфиг сайта: `src/shared/config/site.ts`
+- Профиль: `src/entities/profile/data.ts`
+- Проекты: `src/entities/project/data.ts`
+- Навыки: `src/entities/skill/data.ts`
+- Опыт: `src/entities/experience/data.ts`
+- Контактная форма: `src/app/actions/contact.ts`
 
-## Learn More
+## Медиа и ассеты
 
-To learn more about Next.js, take a look at the following resources:
+- Изображения и иконки: `public/`
+- Резюме: `public/resume.pdf`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Скрипты
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # локальная разработка
+npm run build    # сборка
+npm run start    # запуск production
+npm run lint     # линтер
+```

@@ -5,7 +5,7 @@ import { IThemeState } from './theme.types'
 export const useThemeStore = create<IThemeState>()(
 	persist(
 		(set, get) => ({
-			theme: 'light',
+			theme: 'dark',
 			setTheme: theme => set({ theme }),
 			toggle: () => {
 				const next = get().theme === 'light' ? 'dark' : 'light'
