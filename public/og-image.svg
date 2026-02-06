@@ -1,0 +1,18 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0F1020"/>
+  <circle cx="160" cy="140" r="120" fill="url(#g)" fill-opacity="0.6"/>
+  <circle cx="1040" cy="520" r="160" fill="url(#g)" fill-opacity="0.4"/>
+  <rect x="120" y="150" width="960" height="330" rx="40" fill="#1F2040" fill-opacity="0.7"/>
+  <text x="180" y="300" fill="#FFFFFF" font-size="64" font-family="Manrope, Arial, sans-serif" font-weight="700">
+    Danila Vaganov
+  </text>
+  <text x="180" y="380" fill="#C4B5FD" font-size="32" font-family="Manrope, Arial, sans-serif" font-weight="500">
+    Frontend Developer - Motion UI - Next.js
+  </text>
+</svg>

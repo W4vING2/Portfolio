@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f4ff;
+  --foreground: #0f1020;
+  --muted: rgba(21, 23, 45, 0.65);
+  --glass: rgba(255, 255, 255, 0.5);
+  --border: rgba(255, 255, 255, 0.35);
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --shadow: 0 20px 60px rgba(18, 20, 40, 0.18);
+}
+
+.dark {
+  --background: #070712;
+  --foreground: #eef0ff;
+  --muted: rgba(224, 228, 255, 0.6);
+  --glass: rgba(10, 10, 24, 0.5);
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 60px rgba(2, 2, 12, 0.7);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-border: var(--border);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
   }
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, rgba(139, 92, 246, 0.18), transparent 45%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary), ui-sans-serif, system-ui;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+.shadow-glass {
+  box-shadow: var(--shadow);
+}
+
+.shadow-glow {
+  box-shadow: 0 16px 36px rgba(139, 92, 246, 0.4);
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
